@@ -1,0 +1,544 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Temporary Friends</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Familjen+Grotesk:wght@400;600&display=swap">
+<style>
+/* Layout concept: one dusk landscape. The windmill is the navigation: four blades are the four sections, and the blade pointing up is the selected one. */
+:root {
+  /* ---- your theme.css, unchanged ---- */
+  --colors-brand-050 : #fdf1eb ;
+  --colors-brand-100 : #fbe2d5 ;
+  --colors-brand-200 : #f9d2be ;
+  --colors-brand-300 : #f7c0a3 ;
+  --colors-brand-400 : #ef824a ;
+  --colors-brand-500 : #da520b ;
+  --colors-brand-600 : #a93f09 ;
+  --colors-brand-700 : #792e06 ;
+  --colors-brand-800 : #451a04 ;
+  --colors-brand-900 : #2e1102 ;
+  --colors-brand-950 : #1d0b01 ;
+
+  --colors-secondary-050 : #f9f2eb ;
+  --colors-secondary-100 : #f3e5d6 ;
+  --colors-secondary-200 : #edd6bf ;
+  --colors-secondary-300 : #e5c6a5 ;
+  --colors-secondary-400 : #be9971 ;
+  --colors-secondary-500 : #977959 ;
+  --colors-secondary-600 : #745d45 ;
+  --colors-secondary-700 : #534231 ;
+  --colors-secondary-800 : #2e251b ;
+  --colors-secondary-900 : #1e1812 ;
+  --colors-secondary-950 : #130f0b ;
+
+  --colors-neutral-050 : #f3f3f4 ;
+  --colors-neutral-100 : #e7e7e9 ;
+  --colors-neutral-200 : #dadadd ;
+  --colors-neutral-300 : #cbcbd0 ;
+  --colors-neutral-400 : #9f9fa8 ;
+  --colors-neutral-500 : #7d7d89 ;
+  --colors-neutral-600 : #60606f ;
+  --colors-neutral-700 : #444455 ;
+  --colors-neutral-800 : #252539 ;
+  --colors-neutral-900 : #181825 ;
+  --colors-neutral-950 : #0f0f17 ;
+
+  --colors-success : #22c55e ;
+
+  --bg-primary: var(--colors-neutral-950);
+  --bg-secondary: var(--colors-neutral-900);
+  --bg-image-overlay-brand: var(--colors-brand-800);
+  --bg-image-overlay-secondary: var(--colors-secondary-800);
+  --bg-image-overlay-neutral: var(--colors-neutral-800);
+  --bg-highlight: var(--colors-brand-500);
+  --bg-button: var(--colors-neutral-700);
+  --bg-warning: var(--colors-brand-800);
+
+  --bg-hover-primary: var(--colors-neutral-900);
+  --bg-hover-accent: var(--colors-brand-600);
+
+  --border-accent: var(--colors-brand-500);
+
+  --text-primary: var(--colors-secondary-400);
+  --text-emphasis: var(--colors-secondary-300);
+  --text-muted: var(--colors-secondary-400);
+  --text-link: var(--colors-brand-400);
+  --text-hover: var(--colors-brand-200);
+  --text-success: var(--colors-success);
+  --text-warning: var(--colors-secondary-200);
+
+  --step--1: clamp(0.833rem, 0.80rem + 0.16vw, 0.9rem);
+  --step-0:  clamp(1rem,     0.96rem + 0.20vw, 1.125rem);
+  --step-1:  clamp(1.2rem,   1.13rem + 0.35vw, 1.406rem);
+  --step-2:  clamp(1.44rem,  1.33rem + 0.55vw, 1.758rem);
+  --step-3:  clamp(1.728rem, 1.55rem + 0.89vw, 2.4rem);
+  --step-4:  clamp(2.074rem, 1.80rem + 1.37vw, 3.2rem);
+  --display: clamp(3rem,     18vw,              12rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-5: 1.5rem;  --space-6: 2rem;   --space-7: 3rem;    --space-8: 4rem;
+
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-full: 9999px;
+  --focus-ring: 2px solid var(--colors-brand-400);
+  --focus-offset: 2px;
+  --measure: 72ch;
+  --container-max: 90rem;
+
+  /* ---- prototype only: swap these for your custom font ---- */
+  --font-display: "Familjen Grotesk", system-ui, sans-serif;
+  --font-body: "Familjen Grotesk", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  color-scheme: dark;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+*:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+
+.gut {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  height: 100%;
+  min-height: 32rem;
+}
+
+/* header */
+.top {
+  grid-row: 1;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-4) var(--space-2);
+  position: relative; z-index: 3;
+}
+.brand {
+  margin: 0; font-family: var(--font-display); font-weight: 600;
+  font-size: var(--step-1); color: var(--text-emphasis); letter-spacing: 0.01em;
+}
+.album {
+  margin: 0; font-family: var(--font-mono); font-size: var(--step--1);
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted);
+}
+.album b { color: var(--colors-brand-400); font-weight: 400; }
+
+/* stage */
+.stage {
+  grid-row: 2; grid-column: 1;
+  position: relative; overflow: hidden; touch-action: none; cursor: grab;
+  margin-top: calc(var(--space-6) * -1);
+}
+.stage.dragging { cursor: grabbing; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.star { fill: var(--colors-secondary-100); }
+.tw { animation: tw 4.5s ease-in-out infinite; }
+@keyframes tw { 50% { opacity: 0.12; } }
+.moon { fill: var(--colors-secondary-100); }
+.hill-far { fill: var(--colors-brand-950); }
+.hill-mid { fill: var(--colors-secondary-950); }
+.ground { fill: var(--colors-neutral-950); }
+.mini * { fill: var(--colors-brand-950); }
+.quix * { fill: var(--colors-brand-950); }
+.quix .ln { fill: none; stroke: var(--colors-brand-950); stroke-width: 3.2; stroke-linecap: round; }
+
+.tower { fill: var(--colors-secondary-900); }
+.tower-shade { fill: var(--colors-secondary-950); opacity: 0.55; }
+.cap { fill: var(--colors-secondary-800); }
+.gallery { fill: var(--colors-secondary-800); }
+.win { fill: var(--colors-brand-400); }
+.door { fill: var(--colors-neutral-950); }
+.arm { fill: var(--colors-secondary-700); }
+.sail { fill: var(--colors-secondary-950); fill-opacity: 0.2; stroke: var(--colors-secondary-600); stroke-width: 2.5; }
+.lat { stroke: var(--colors-secondary-700); stroke-width: 1.5; }
+.sail, .lat { transition: stroke 0.35s, fill 0.35s, fill-opacity 0.35s; }
+.blade.on .sail { stroke: var(--colors-brand-400); fill: var(--colors-brand-800); fill-opacity: 0.5; }
+.blade.on .lat { stroke: var(--colors-brand-600); }
+.hub { fill: var(--colors-secondary-800); stroke: var(--colors-secondary-600); stroke-width: 2; }
+.hub-dot { fill: var(--colors-brand-400); }
+
+/* blade labels */
+.tips { position: absolute; inset: 0; pointer-events: none; }
+.tip {
+  position: absolute; left: 0; top: 0; pointer-events: auto;
+  font: 600 0.875rem/1.2 var(--font-body); letter-spacing: 0.02em;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--colors-neutral-950) 62%, transparent);
+  border: 1px solid var(--colors-neutral-700);
+  border-radius: var(--radius-full);
+  padding: 0.3rem 0.8rem; cursor: pointer; white-space: nowrap;
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+}
+.tip:hover { color: var(--text-hover); border-color: var(--colors-brand-600); }
+.tip.on { color: var(--text-hover); border-color: var(--border-accent); background: color-mix(in srgb, var(--colors-brand-800) 70%, transparent); }
+
+/* info panel */
+.panel {
+  grid-row: 3; grid-column: 1;
+  display: grid; gap: var(--space-2);
+  padding-block: var(--space-3) var(--space-3);
+  position: relative; z-index: 2;
+}
+.kicker {
+  margin: 0; font-family: var(--font-mono); font-size: var(--step--1);
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--colors-brand-400);
+}
+.panel h2 {
+  margin: 0; font-family: var(--font-display); font-weight: 600;
+  font-size: var(--step-4); line-height: 1.05; color: var(--text-emphasis); text-wrap: balance;
+}
+.panel h2.rise, .panel .line.rise { animation: rise 0.4s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.line { margin: 0; max-width: 34ch; color: var(--text-primary); }
+.go {
+  justify-self: start; color: var(--text-link); text-decoration: none; font-weight: 600;
+  border-bottom: 1px solid currentColor; padding-bottom: 1px;
+}
+.go:hover { color: var(--text-hover); }
+.hint { margin: 0; font-family: var(--font-mono); font-size: var(--step--1); color: var(--colors-neutral-500); }
+.hint .touch { display: none; }
+@media (hover: none) { .hint .mouse { display: none; } .hint .touch { display: inline; } }
+
+@media (min-width: 56rem) {
+  .panel {
+    grid-row: 2; align-self: end; justify-self: start;
+    max-width: 21rem; padding-bottom: var(--space-6);
+    pointer-events: none;
+  }
+  .panel .go { pointer-events: auto; }
+}
+
+/* HUD */
+.hud {
+  grid-row: 4; grid-column: 1;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-5);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--colors-neutral-800);
+  font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.06em;
+  color: var(--text-muted); font-variant-numeric: tabular-nums;
+  background: var(--bg-primary);
+}
+.hud b { color: var(--text-emphasis); font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tw, .panel h2.rise, .panel .line.rise { animation: none; }
+  .sail, .lat, .tip { transition: none; }
+}
+</style>
+
+<div class="app">
+  <header class="top gut">
+    <h1 class="brand">Temporary Friends</h1>
+    <p class="album">Next album <b>/</b> Fighting the Windmills</p>
+  </header>
+
+  <main class="stage" id="stage" aria-label="Windmill navigation">
+    <svg id="scene" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="-300" x2="0" y2="640">
+          <stop offset="0" style="stop-color:var(--colors-neutral-950)"/>
+          <stop offset="0.4" style="stop-color:var(--colors-neutral-900)"/>
+          <stop offset="0.6" style="stop-color:var(--colors-neutral-800)"/>
+          <stop offset="0.8" style="stop-color:var(--colors-brand-800)"/>
+          <stop offset="0.93" style="stop-color:var(--colors-brand-600)"/>
+          <stop offset="1" style="stop-color:var(--colors-brand-500)"/>
+        </linearGradient>
+        <radialGradient id="moonGlow">
+          <stop offset="0" style="stop-color:var(--colors-secondary-300);stop-opacity:0.28"/>
+          <stop offset="1" style="stop-color:var(--colors-secondary-300);stop-opacity:0"/>
+        </radialGradient>
+        <radialGradient id="winGlow">
+          <stop offset="0" style="stop-color:var(--colors-brand-400);stop-opacity:0.4"/>
+          <stop offset="1" style="stop-color:var(--colors-brand-400);stop-opacity:0"/>
+        </radialGradient>
+      </defs>
+
+      <rect x="-2000" y="-1200" width="5000" height="2400" fill="url(#sky)"/>
+      <g id="stars"></g>
+      <circle cx="800" cy="150" r="130" fill="url(#moonGlow)"/>
+      <circle class="moon" cx="800" cy="150" r="32"/>
+
+      <path class="hill-far" d="M-2000 640 C -1200 600 -500 560 -100 585 C 300 610 520 640 900 610 C 1300 575 1800 600 3000 640 L3000 1200 L-2000 1200 Z"/>
+      <g id="minis"></g>
+
+      <g class="quix" transform="translate(220 580) scale(0.9)">
+        <ellipse cx="0" cy="0" rx="26" ry="11"/>
+        <polygon points="18,-5 32,-26 40,-22 30,2"/>
+        <polygon points="32,-26 49,-17 47,-12 38,-16"/>
+        <path class="ln" d="M-25 -3 Q-38 4 -34 20"/>
+        <path class="ln" d="M-18 8 L-22 30 M-9 8 L-7 30 M14 8 L18 30 M22 6 L31 27"/>
+        <rect x="-5" y="-36" width="11" height="26" rx="4"/>
+        <circle cx="1" cy="-43" r="6.5"/>
+        <path class="ln" d="M4 -28 L112 -62"/>
+      </g>
+
+      <path class="hill-mid" d="M-2000 700 C -900 660 -300 640 100 655 C 450 668 700 690 1100 662 C 1500 640 2000 670 3000 700 L3000 1200 L-2000 1200 Z"/>
+
+      <polygon class="tower" points="465,380 535,380 578,730 422,730"/>
+      <polygon class="tower-shade" points="500,380 535,380 578,730 500,730"/>
+      <rect class="gallery" x="446" y="590" width="108" height="9" rx="2"/>
+      <circle cx="500" cy="540" r="62" fill="url(#winGlow)"/>
+      <path class="win" d="M488 556 V 530 a12 12 0 0 1 24 0 V 556 Z"/>
+      <path class="door" d="M478 736 V 684 a22 22 0 0 1 44 0 V 736 Z"/>
+      <path class="cap" d="M452 378 L500 282 L548 378 Z"/>
+
+      <g id="wheel" transform="translate(500 340) rotate(0)">
+        <g id="blades"></g>
+        <circle class="hub" r="16"/>
+        <circle class="hub-dot" r="4.5"/>
+      </g>
+
+      <path class="ground" d="M-2000 735 C -800 700 -200 712 300 716 C 700 720 1100 700 3000 725 L3000 1200 L-2000 1200 Z"/>
+    </svg>
+    <nav class="tips" id="tips" aria-label="Sections"></nav>
+  </main>
+
+  <section class="panel gut" aria-live="polite">
+    <p class="kicker" id="kicker"></p>
+    <h2 id="title"></h2>
+    <p class="line" id="line"></p>
+    <a class="go" id="go" href="https://temporaryfriends.fun/music" target="_blank" rel="noopener"></a>
+    <p class="hint"><span class="mouse">Arrow keys or scroll to turn the blades. Enter to open.</span><span class="touch">Swipe to turn the blades.</span></p>
+  </section>
+
+  <footer class="hud gut">
+    <span>Prague <b id="clock">--:--:--</b></span>
+    <span>Wind <b id="wind">9</b> km/h</span>
+    <span>Blades <b id="rpm">0.0</b> rpm</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function $(s) { return document.querySelector(s); }
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function mod(n, m) { return ((n % m) + m) % m; }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var SECTIONS = [
+    { name: 'Music', kicker: 'Latest release: Ashtray', line: 'Ashtray is out now. Fighting the Windmills is the next record.', href: 'https://temporaryfriends.fun/music' },
+    { name: 'Shows', kicker: 'Next show: none announced', line: 'Nothing on the horizon yet. See you around later.', href: 'https://temporaryfriends.fun/shows' },
+    { name: 'Band', kicker: 'Temporary Friends', line: 'The people behind the songs.', href: 'https://temporaryfriends.fun/band' },
+    { name: 'Streaming', kicker: 'Listen anywhere', line: 'Find Ashtray on your streaming platform of choice.', href: 'https://temporaryfriends.fun/streaming' }
+  ];
+
+  /* ---------- scene building ---------- */
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var stars = $('#stars');
+  for (var i = 0; i < 120; i++) {
+    var c = el('circle', { cx: (-800 + rnd() * 2600).toFixed(0), cy: (-900 + rnd() * 1250).toFixed(0), r: (0.6 + rnd() * 1.1).toFixed(2), 'class': 'star' + (i % 7 === 0 ? ' tw' : '') }, stars);
+    c.style.opacity = (0.25 + rnd() * 0.6).toFixed(2);
+    if (i % 7 === 0) c.style.animationDelay = (rnd() * 4).toFixed(1) + 's';
+  }
+
+  var bladesG = $('#blades');
+  var bladeEls = [];
+  for (var b = 0; b < 4; b++) {
+    var g = el('g', { 'class': 'blade', transform: 'rotate(' + (b * 90) + ')' }, bladesG);
+    el('rect', { 'class': 'arm', x: -4, y: -284, width: 8, height: 270, rx: 2 }, g);
+    el('rect', { 'class': 'sail', x: 6, y: -274, width: 66, height: 192 }, g);
+    for (var k = 1; k < 10; k++) el('line', { 'class': 'lat', x1: 6, x2: 72, y1: -274 + k * 19.2, y2: -274 + k * 19.2 }, g);
+    for (var j = 1; j < 4; j++) el('line', { 'class': 'lat', x1: 6 + j * 16.5, x2: 6 + j * 16.5, y1: -274, y2: -82 }, g);
+    bladeEls.push(g);
+  }
+
+  var minis = [];
+  [[60, 597, 0.4], [380, 616, 0.3], [830, 612, 0.5], [940, 609, 0.34]].forEach(function (m, n) {
+    var g = el('g', { 'class': 'mini', transform: 'translate(' + m[0] + ' ' + m[1] + ') scale(' + m[2] + ')' }, $('#minis'));
+    el('polygon', { points: '-9,-84 9,-84 19,0 -19,0' }, g);
+    el('polygon', { points: '-11,-86 11,-86 0,-112' }, g);
+    var w = el('g', { transform: 'translate(0 -92)' }, g);
+    for (var i2 = 0; i2 < 4; i2++) {
+      var bg = el('g', { transform: 'rotate(' + (i2 * 90) + ')' }, w);
+      el('rect', { x: -1.5, y: -72, width: 3, height: 72 }, bg);
+      el('rect', { x: 2, y: -70, width: 15, height: 46 }, bg);
+    }
+    minis.push({ w: w, a: n * 37, sp: 0.07 + n * 0.02 });
+  });
+
+  /* ---------- labels ---------- */
+  var stage = $('#stage');
+  var tipsBox = $('#tips');
+  var wheel = $('#wheel');
+  var tipEls = SECTIONS.map(function (s, i) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tip';
+    btn.textContent = s.name;
+    btn.addEventListener('click', function () { goTo(i); });
+    tipsBox.appendChild(btn);
+    return btn;
+  });
+  var W = 0, H = 0, sc = 1, ox = 0, oy = 0, tw = [], th = [];
+  function measure() {
+    var r = stage.getBoundingClientRect();
+    W = r.width; H = r.height;
+    sc = Math.min(W / 1000, H / 760);
+    ox = (W - 1000 * sc) / 2;
+    oy = H - 760 * sc;
+    tipEls.forEach(function (t, i) { tw[i] = t.offsetWidth; th[i] = t.offsetHeight; });
+  }
+  function place(a) {
+    var hx = ox + 500 * sc, hy = oy + 340 * sc, gap = 10, R = 284 * sc, pad = 8;
+    tipEls.forEach(function (t, i) {
+      var rad = (i * 90 + a) * Math.PI / 180;
+      var dx = Math.sin(rad), dy = -Math.cos(rad);
+      var half = Math.abs(dx) * tw[i] / 2 + Math.abs(dy) * th[i] / 2;
+      var x = hx + dx * (R + gap + half), y = hy + dy * (R + gap + half);
+      x = Math.min(W - pad - tw[i] / 2, Math.max(pad + tw[i] / 2, x));
+      y = Math.min(H - pad - th[i] / 2, Math.max(pad + th[i] / 2, y));
+      t.style.transform = 'translate(' + (x - tw[i] / 2).toFixed(1) + 'px,' + (y - th[i] / 2).toFixed(1) + 'px)';
+    });
+  }
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(stage);
+  window.addEventListener('resize', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
+
+  /* ---------- panel ---------- */
+  var kickerEl = $('#kicker'), titleEl = $('#title'), lineEl = $('#line'), goEl = $('#go');
+  var shown = -1;
+  function show(i) {
+    shown = i;
+    var s = SECTIONS[i];
+    kickerEl.textContent = s.kicker;
+    titleEl.textContent = s.name;
+    lineEl.textContent = s.line;
+    goEl.textContent = 'Open ' + s.name + ' →';
+    goEl.href = s.href;
+    [titleEl, lineEl].forEach(function (n) { n.classList.remove('rise'); void n.offsetWidth; n.classList.add('rise'); });
+  }
+
+  /* ---------- wheel physics ---------- */
+  var K = 0.011, D = 0.87;
+  var angle = 0, v = 0, target = 0, dragging = false, dv = 0;
+  var bladeSel = -1;
+
+  function step(dir) { target -= dir * 90; }
+  function goTo(i) {
+    var cur = mod(Math.round(-target / 90), 4);
+    var diff = mod(i - cur + 2, 4) - 2;
+    target -= diff * 90;
+  }
+
+  window.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); step(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); step(-1); }
+    else if (e.key >= '1' && e.key <= '4') { goTo(Number(e.key) - 1); }
+    else if (e.key === 'Enter' && document.activeElement === document.body) { goEl.click(); }
+  });
+
+  var acc = 0, lastStep = 0, lastWheel = 0;
+  stage.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var now = performance.now();
+    if (now - lastWheel > 220) acc = 0;
+    lastWheel = now;
+    acc += Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (now - lastStep > 420 && Math.abs(acc) > 30) { step(acc > 0 ? 1 : -1); acc = 0; lastStep = now; }
+  }, { passive: false });
+
+  var px = 0;
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('.tip')) return;
+    dragging = true; px = e.clientX; dv = 0; v = 0;
+    stage.classList.add('dragging');
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var d = (e.clientX - px) * 0.4;
+    px = e.clientX;
+    angle += d;
+    dv = dv * 0.6 + d * 0.4;
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    stage.classList.remove('dragging');
+    v = Math.max(-8, Math.min(8, dv));
+    target = Math.round((angle + v * 14) / 90) * 90;
+    dv = 0;
+  }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  /* ---------- HUD ---------- */
+  var clockEl = $('#clock'), windEl = $('#wind'), rpmEl = $('#rpm');
+  var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Prague', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  function tick() { clockEl.textContent = fmt.format(new Date()); }
+  tick(); setInterval(tick, 1000);
+  var windS = 9, rpmS = 0, lastWind = '', lastRpm = '';
+
+  /* ---------- loop ---------- */
+  var last = performance.now();
+  function frame(t) {
+    var dt = Math.min(2.5, (t - last) / 16.667 || 1);
+    last = t;
+    if (dragging) {
+      /* angle follows the pointer */
+    } else if (reduce) {
+      angle = target; v = 0;
+    } else {
+      v += (target - angle) * K * dt;
+      v *= Math.pow(D, dt);
+      angle += v * dt;
+      if (Math.abs(target - angle) < 0.02 && Math.abs(v) < 0.01) { angle = target; v = 0; }
+    }
+    var sway = reduce ? 0 : Math.sin(t / 1300) * 1.1 + Math.sin(t / 410) * 0.5;
+    var a = angle + sway;
+    wheel.setAttribute('transform', 'translate(500 340) rotate(' + a.toFixed(2) + ')');
+    place(a);
+
+    if (!reduce) {
+      for (var i = 0; i < minis.length; i++) {
+        var m = minis[i];
+        m.a += (m.sp + Math.abs(v) * 0.25) * dt;
+        m.w.setAttribute('transform', 'translate(0 -92) rotate(' + m.a.toFixed(1) + ')');
+      }
+    }
+
+    var sel = mod(Math.round(-angle / 90), 4);
+    if (sel !== bladeSel) {
+      bladeSel = sel;
+      bladeEls.forEach(function (g, i) { g.classList.toggle('on', i === sel); });
+      tipEls.forEach(function (tb, i) {
+        tb.classList.toggle('on', i === sel);
+        if (i === sel) tb.setAttribute('aria-current', 'true'); else tb.removeAttribute('aria-current');
+      });
+    }
+    if (sel !== shown && Math.abs(v) < 2.5) show(sel);
+
+    windS += ((8 + 2.5 * Math.sin(t / 3100) + Math.abs(v) * 7) - windS) * 0.08;
+    rpmS += (Math.abs(v) * 10 - rpmS) * 0.1;
+    var w = String(Math.round(windS)), r = rpmS.toFixed(1);
+    if (w !== lastWind) { windEl.textContent = w; lastWind = w; }
+    if (r !== lastRpm) { rpmEl.textContent = r; lastRpm = r; }
+
+    requestAnimationFrame(frame);
+  }
+  show(0);
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>
